@@ -557,28 +557,23 @@
     }
 
     function gerarTextoWhatsApp() {
-      const pendentes = itens.filter(i => !i.comprado);
-      const comprados = itens.filter(i => i.comprado);
+  const pendentes = itens.filter(i => !i.comprado);
+  const comprados = itens.filter(i => i.comprado);
 
-      const base = window.location.href.split('#')[0];
-      const payload = btoa(encodeURIComponent(JSON.stringify(itens)));
-      const linkAtualizado = `${base}#lista=${payload}`;
+  let msg = `🛒 *Nossa lista de compras*\n`;
+  msg += `\n*Falta pegar (${pendentes.length}):*\n`;
+  msg += pendentes.length
+    ? pendentes.map(i => `⬜ ${i.nome}`).join('\n')
+    : 'Tudo já foi pego!';
 
-      let msg = `🛒 *Nossa lista de compras*\n`;
-      msg += `\n*Falta pegar (${pendentes.length}):*\n`;
-      msg += pendentes.length
-        ? pendentes.map(i => `⬜ ${i.nome}`).join('\n')
-        : 'Tudo já foi pego!';
+  if (comprados.length) {
+    msg += `\n\n✅ *Comprados (${comprados.length}):*\n`;
+    msg += comprados.map(i => `☑️ ~${i.nome}~`).join('\n');
+  }
 
-      if (comprados.length) {
-        msg += `\n\n✅ *Comprados (${comprados.length}):*\n`;
-        msg += comprados.map(i => `☑️ ~${i.nome}~`).join('\n');
-      }
-
-      msg += `\n\n🔗 *Abrir lista atualizada:*\n${linkAtualizado}`;
-      return msg;
-    }
-
+  msg += `\n\n🔗 *Abrir lista:*\nhttps://wandyver.github.io/lista-compras/`;
+  return msg;
+}
     document.getElementById('addForm').addEventListener('submit', e => {
       e.preventDefault();
       const input = document.getElementById('itemInput');
